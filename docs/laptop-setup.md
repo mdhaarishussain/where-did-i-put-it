@@ -64,7 +64,7 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
    [Environment]::SetEnvironmentVariable('WDIP_HOME', "$HOME\.openclaw\workspace\where-did-i-put-it-data", 'User')
    ```
 
-   Then run `openclaw gateway restart`. Save something through the bot and run `wdip find <word>` with `WDIP_HOME` set to the workspace data folder. If the item doesn't show up, look in `~/.where-did-i-put-it`.
+   Then run `openclaw gateway restart`. Save something through the bot and run `node skills/where-did-i-put-it/scripts/wdip.mjs find <word>` from the repo folder with `WDIP_HOME` set to the workspace data folder. If the item doesn't show up, look in `~/.where-did-i-put-it`.
 
 5. Add the daily reminder for lent items (10 AM India time). Replace the chat ID with yours: message the bot while `openclaw logs --follow` is running and read `chat.id`.
 
