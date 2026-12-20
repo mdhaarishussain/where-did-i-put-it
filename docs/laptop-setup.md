@@ -56,7 +56,15 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
    },
    ```
 
-   Then `openclaw gateway restart`.
+   **Windows note:** In testing with OpenClaw 2026.12.16 (Codex agent harness), the `skills.entries` env setting didn't reach the agent's shell, so the skill silently saved to the default folder `~/.where-did-i-put-it`.
+   Using an absolute path in the config and setting the same `WDIP_HOME` value for your Windows user worked. In PowerShell, replace `<you>` with your user folder name.
+
+   ```powershell
+   openclaw config set skills.entries.where-did-i-put-it.env.WDIP_HOME "C:\Users\<you>\.openclaw\workspace\where-did-i-put-it-data"
+   [Environment]::SetEnvironmentVariable('WDIP_HOME', "$HOME\.openclaw\workspace\where-did-i-put-it-data", 'User')
+   ```
+
+   Then run `openclaw gateway restart`. Save something through the bot and run `wdip find <word>` with `WDIP_HOME` set to the workspace data folder. If the item doesn't show up, look in `~/.where-did-i-put-it`.
 
 5. Add the daily reminder for lent items (10 AM India time). Replace the chat ID with yours: message the bot while `openclaw logs --follow` is running and read `chat.id`.
 
