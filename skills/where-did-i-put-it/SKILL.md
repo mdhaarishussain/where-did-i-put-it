@@ -25,8 +25,9 @@ All data stays on this computer in `WDIP_HOME`. Run the commands below with `exe
 Triggers: "I put / kept / left / hid X in Y", a voice note saying the same, or a photo with a caption like "spare key is here".
 
 1. Work out a short item name ("passport", "spare house key", "kids' presents") and the place in their words, keeping useful detail ("blue file, top shelf of the bedroom cupboard").
-2. If they sent a photo, pass the photo's local file path with `--photo`.
-3. Add `--by` with the sender's first name when the chat is shared by a family.
+2. Voice notes reach you as a transcript. Treat them exactly like typed text.
+3. If they sent a photo, pass the attachment's local path that OpenClaw gives you with `--photo` (in a sandbox it looks like `media/inbound/<file>`). OpenClaw deletes inbound files after the turn, so always save in the same turn; the command keeps its own private copy.
+4. Add `--by` with the sender's first name when the chat is shared by a family.
 
 ```
 node {baseDir}/scripts/wdip.mjs save --item "passport" --place "blue file, top shelf of the bedroom cupboard" --photo /path/to/photo.jpg --by "Haaris"
@@ -42,7 +43,7 @@ If the item was already saved, the command records a move and returns `previousP
 node {baseDir}/scripts/wdip.mjs find "passport"
 ```
 
-- `found: true`: answer with `best.place` first, then send the photo at `best.photo` if there is one. Say when it was saved if it was a long time ago.
+- `found: true`: answer with `best.place` first. If `best.photo` is set, send that file with the `message` tool, putting the path in its media field, with the place as the caption. Say when it was saved if it was a long time ago.
 - If `best.lentTo` is set, lead with that: "Ravi has it. You lent it on 3 Dec."
 - If `alsoPossible` has close matches and the question was vague, ask which one in one line.
 - `found: false`: say you have nothing saved for it, and offer to remember it once they find it. Never guess a place.
@@ -61,7 +62,7 @@ A cron job runs once a day:
 node {baseDir}/scripts/wdip.mjs due --mark
 ```
 
-For each overdue item, send one friendly line to the owner: "It's been 16 days since Ravi borrowed your drill. Want to ask for it back?" Send nothing if the list is empty.
+For each overdue item, write one friendly line: "It's been 16 days since Ravi borrowed your drill. Want to ask for it back?" If `overdue` is empty, reply exactly `NO_REPLY` so nothing is sent.
 
 ## Other commands
 

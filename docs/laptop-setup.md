@@ -1,0 +1,75 @@
+# Run it on your laptop (about 30 minutes)
+
+Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed as **Ready**, and `openclaw skills lint` found no problems in it. What has not been tried yet is a live chat, because that needs a model key and a Telegram bot.
+
+## What you need
+
+- **Node.js 24.16 or newer** (OpenClaw refuses older versions). Check with `node -v`.
+- **A model:** your Claude Code or Codex login, or an API key from a personal account (not a work key; the post has to disclose the provider).
+- **A Telegram bot token** from @BotFather (`/newbot`, about two minutes).
+- **Optional, for voice notes:** OpenClaw transcribes voice notes on its own if your model provider has audio, or if `whisper` is installed. Otherwise add an audio entry under `tools.media.models`.
+- **For the demo video:** a second Telegram account (a friend or family member) if you want to show the family mode.
+
+## Steps
+
+1. Install OpenClaw and run onboarding (pick Quick start, and say yes to running it in the background):
+
+   ```bash
+   npx openclaw@latest
+   ```
+
+2. Connect Telegram, then send your bot any message and approve the pairing code it gives you:
+
+   ```bash
+   openclaw channels add --channel telegram --token <your-bot-token>
+   openclaw channels status --probe
+   openclaw pairing list telegram
+   openclaw pairing approve telegram <CODE>
+   ```
+
+3. Get the project folder onto the laptop (copy it, or clone it once there's a repo), then install the skill:
+
+   ```bash
+   cd openclaw-where-did-i-put-it
+   npm test                       # should say: pass 9
+   openclaw skills install ./skills/where-did-i-put-it
+   openclaw skills info where-did-i-put-it   # should say: Ready
+   ```
+
+4. Keep the data inside the OpenClaw workspace. This lets the bot send photos back even with strict file settings, and it means a sandbox (OpenShell) can be added later without moving anything. Add this to `~/.openclaw/openclaw.json` under `skills`:
+
+   ```json5
+   skills: {
+     entries: {
+       "where-did-i-put-it": {
+         env: { WDIP_HOME: "~/.openclaw/workspace/where-did-i-put-it-data" },
+       },
+     },
+   },
+   ```
+
+   Then `openclaw gateway restart`.
+
+5. Add the daily reminder for lent items (10 AM India time). Replace the chat ID with yours: message the bot while `openclaw logs --follow` is running and read `chat.id`.
+
+   ```bash
+   openclaw cron add \
+     --cron "0 10 * * *" --tz Asia/Kolkata \
+     --session isolated --name "Lent items check" \
+     --message "Use the where-did-i-put-it skill: run its due --mark command. For each overdue item write one friendly reminder line. If nothing is overdue, reply NO_REPLY." \
+     --announce --channel telegram --to "<your-chat-id>"
+   ```
+
+6. Try it in Telegram:
+   - "My passport is in the blue file, top shelf of the bedroom cupboard" (then send a photo with the caption "passport is here")
+   - "Where's my passport?" (it should answer and send the photo back)
+   - "Lent my drill to Ravi" and "Who has my drill?"
+   - A voice note: "spare key is under the plant pot by the door"
+
+7. Open the gallery for the video: `WDIP_HOME=~/.openclaw/workspace/where-did-i-put-it-data npm run serve`, then visit http://127.0.0.1:4747.
+
+## Things to tell me if they go wrong
+
+- If the bot answers but never runs the command, send me the reply text.
+- If a photo save fails, send me the `message` it returns (the path OpenClaw passed may differ from what the skill expects).
+- `openclaw logs --follow` shows what the agent ran.

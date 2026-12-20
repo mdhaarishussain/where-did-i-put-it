@@ -32,7 +32,7 @@ Where you keep your passport, spare key or jewellery is sensitive. So:
 
 ## Try it without a chat app
 
-Needs Node 22.13 or newer (OpenClaw itself needs Node 24.16+). No npm install: it uses Node's built-in SQLite.
+Needs Node 22.13 or newer; tested on 22 and 24 (OpenClaw itself needs Node 24.16+). No npm install: it uses Node's built-in SQLite.
 
 ```bash
 npm test        # 9 tests
@@ -42,10 +42,12 @@ WDIP_HOME=demo/.data npm run serve   # gallery at http://127.0.0.1:4747
 
 ## Use it with OpenClaw
 
-1. Install OpenClaw and connect Telegram (`npx openclaw@latest`, then follow onboarding).
-2. Copy `skills/where-did-i-put-it/` into your workspace's `skills/` folder.
-3. Add a daily cron job that runs `wdip due --mark` and messages you about overdue lends.
-4. Send your bot: "my passport is in the blue file in the bedroom cupboard".
+```bash
+openclaw skills install ./skills/where-did-i-put-it
+openclaw skills info where-did-i-put-it   # Ready
+```
+
+Full steps, including Telegram, the data folder and the daily reminder job, are in [docs/laptop-setup.md](docs/laptop-setup.md). Checked with OpenClaw 2026.12.16: the skill installs, shows as Ready, and passes `openclaw skills lint`.
 
 ## Layout
 
@@ -61,10 +63,16 @@ test/                 node:test suite
 demo/chat-demo.mjs    scripted conversation
 ```
 
-## Still to check with a live OpenClaw gateway
+## More docs
 
-- How OpenClaw hands the agent an inbound photo (the local file path to pass as `--photo`) and whether `{baseDir}` resolves in SKILL.md.
-- The cron job wording for the daily lend reminder.
+- [docs/laptop-setup.md](docs/laptop-setup.md): run it with OpenClaw and Telegram.
+- [docs/demo-script.md](docs/demo-script.md): the 90-second video, shot by shot.
+- [docs/openshell-later.md](docs/openshell-later.md): how to add an NVIDIA OpenShell sandbox later.
+- [docs/devto-post-draft.md](docs/devto-post-draft.md): draft of the challenge post.
+
+## Not yet tried
+
+A live chat with a model and a Telegram bot. That's the first step in docs/laptop-setup.md.
 
 ## License
 
