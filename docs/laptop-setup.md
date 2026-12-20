@@ -4,7 +4,7 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
 
 ## What you need
 
-- **Node.js 24.16 or newer** (OpenClaw refuses older versions). Check with `node -v`.
+- **Node.js 24.16 or newer** (OpenClaw refuses older versions). Check with `node -v`. If you see a Node.js security patch level warning, upgrade to Node.js 24.24.0 or newer.
 - **A model:** your Claude Code or Codex login, or an API key from a personal account (not a work key; the post has to disclose the provider).
 - **A Telegram bot token** from @BotFather (`/newbot`, about two minutes).
 - **Optional, for voice notes:** OpenClaw transcribes voice notes on its own if your model provider has audio, or if `whisper` is installed. Otherwise add an audio entry under `tools.media.models`.
@@ -16,6 +16,14 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
 
    ```bash
    npx openclaw@latest
+   ```
+
+   You can also install it globally with `npm i -g openclaw@latest` instead of using `npx`.
+
+   After installation, run this for device-code sign-in with your personal ChatGPT/Codex account. Never use a work account.
+
+   ```powershell
+   openclaw onboard --auth-choice openai
    ```
 
 2. Connect Telegram, then send your bot any message and approve the pairing code it gives you:
@@ -52,6 +60,18 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
 
 5. Add the daily reminder for lent items (10 AM India time). Replace the chat ID with yours: message the bot while `openclaw logs --follow` is running and read `chat.id`.
 
+   **Windows PowerShell** (keep each backtick at the very end of its line)
+
+   ```powershell
+   openclaw cron add `
+     --cron "0 10 * * *" --tz Asia/Kolkata `
+     --session isolated --name "Lent items check" `
+     --message "Use the where-did-i-put-it skill: run its due --mark command. For each overdue item write one friendly reminder line. If nothing is overdue, reply NO_REPLY." `
+     --announce --channel telegram --to "<your-chat-id>"
+   ```
+
+   **Bash / macOS**
+
    ```bash
    openclaw cron add \
      --cron "0 10 * * *" --tz Asia/Kolkata \
@@ -68,7 +88,19 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
 
 7. Optional, for the family part of the video: add the bot to a Telegram group. Allow the group under `channels.telegram.groups` with `requireMention: true` (its ID shows in `openclaw logs --follow`), then people ask with a mention: "@yourbot where's the spare key?". Everyone shares the same memory.
 
-8. Open the gallery for the video: `WDIP_HOME=~/.openclaw/workspace/where-did-i-put-it-data npm run serve`, then visit http://127.0.0.1:4747.
+8. Open the gallery for the video. Run the command for your shell, then visit http://127.0.0.1:4747.
+
+   **Windows PowerShell**
+
+   ```powershell
+   $env:WDIP_HOME="$HOME\.openclaw\workspace\where-did-i-put-it-data"; npm run serve
+   ```
+
+   **Bash / macOS**
+
+   ```bash
+   WDIP_HOME=~/.openclaw/workspace/where-did-i-put-it-data npm run serve
+   ```
 
 ## Things to tell me if they go wrong
 
