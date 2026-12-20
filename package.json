@@ -1,15 +1,31 @@
 {
   "name": "where-did-i-put-it",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "An OpenClaw skill that remembers where you put your things. Save with a photo or a voice note, ask later, get the spot back.",
   "type": "module",
   "license": "MIT",
   "private": true,
-  "engines": { "node": ">=22.13" },
-  "bin": { "wdip": "skills/where-did-i-put-it/scripts/wdip.mjs" },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "wdip": "skills/where-did-i-put-it/scripts/wdip.mjs"
+  },
   "scripts": {
     "test": "node --no-warnings --test test/*.test.mjs",
     "demo": "node --no-warnings demo/chat-demo.mjs",
+    "seed": "node --no-warnings demo/seed.mjs",
+    "gallery:demo": "WDIP_HOME=demo/.data node --no-warnings skills/where-did-i-put-it/scripts/wdip.mjs serve",
     "serve": "node --no-warnings skills/where-did-i-put-it/scripts/wdip.mjs serve"
-  }
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-skill",
+    "telegram",
+    "whatsapp",
+    "memory",
+    "household",
+    "lost-and-found"
+  ],
+  "author": "Md Haaris Hussain"
 }

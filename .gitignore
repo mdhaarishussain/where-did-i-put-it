@@ -2,3 +2,4 @@ node_modules/
 .wdip/
 demo/.data/
 *.db
+demo/.chat-data/

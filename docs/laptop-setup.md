@@ -31,7 +31,7 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
 
    ```bash
    cd openclaw-where-did-i-put-it
-   npm test                       # should say: pass 9
+   npm test                       # should say: pass 20
    openclaw skills install ./skills/where-did-i-put-it
    openclaw skills info where-did-i-put-it   # should say: Ready
    ```
@@ -66,7 +66,9 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
    - "Lent my drill to Ravi" and "Who has my drill?"
    - A voice note: "spare key is under the plant pot by the door"
 
-7. Open the gallery for the video: `WDIP_HOME=~/.openclaw/workspace/where-did-i-put-it-data npm run serve`, then visit http://127.0.0.1:4747.
+7. Optional, for the family part of the video: add the bot to a Telegram group. Allow the group under `channels.telegram.groups` with `requireMention: true` (its ID shows in `openclaw logs --follow`), then people ask with a mention: "@yourbot where's the spare key?". Everyone shares the same memory.
+
+8. Open the gallery for the video: `WDIP_HOME=~/.openclaw/workspace/where-did-i-put-it-data npm run serve`, then visit http://127.0.0.1:4747.
 
 ## Things to tell me if they go wrong
 

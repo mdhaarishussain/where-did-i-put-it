@@ -1,6 +1,6 @@
 // A scripted run of the skill without a model or a chat app, for checking it works end to end.
 // It plays the messages a person would send, runs the same commands the OpenClaw agent runs,
-// and prints the reply the agent should give. Data goes to demo/.data (deleted each run).
+// and prints the reply the agent should give. Data goes to demo/.chat-data (deleted each run).
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const home = path.join(here, '.data');
+const home = path.join(here, '.chat-data');
 fs.rmSync(home, { recursive: true, force: true });
 const cli = path.join(here, '..', 'skills', 'where-did-i-put-it', 'scripts', 'wdip.mjs');
 
@@ -50,8 +50,16 @@ say('you', 'Where are my sunglasses?');
 r = wdip('find', 'where', 'are', 'my', 'sunglasses');
 say('elf', r.found ? r.best.place : "I don't have anything saved for sunglasses yet. Tell me where they are once you find them and I'll remember.");
 
+say('you', "What's in the loft?");
+r = wdip('in', 'loft');
+say('elf', r.count ? r.items.map((i) => `${i.name} (${i.place})`).join('; ') : 'Nothing saved in the loft yet.');
+
 say('you', 'Moved the passport to the office drawer');
 r = wdip('move', '--item', 'passport', '--place', 'top drawer of my office desk');
 say('elf', `Updated: passport, ${r.item.place}. It used to be in the ${r.previousPlace}.`);
+
+say('you', 'Oops, no, it is still in the cupboard. Undo that.');
+r = wdip('undo');
+say('elf', `Done. ${r.summary}`);
 
 console.log('\nEverything saved:', wdip('list').count, 'items in', home);
