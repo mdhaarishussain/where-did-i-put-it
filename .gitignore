@@ -1,0 +1,4 @@
+node_modules/
+.wdip/
+demo/.data/
+*.db
