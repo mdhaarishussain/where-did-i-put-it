@@ -1,14 +1,13 @@
 # Run it on your laptop (about 30 minutes)
 
-Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed as **Ready**, and `openclaw skills lint` found no problems in it. What has not been tried yet is a live chat, because that needs a model key and a Telegram bot.
+Checked on Windows with OpenClaw 2026.12.16 and 2026.12.18. The skill installs, shows **Ready**, and saving, finding, lending, undo and the reminder job all worked through OpenClaw's command line. A live Telegram chat, voice notes and family groups haven't been tried yet.
 
 ## What you need
 
 - **Node.js 24.16 or newer** (OpenClaw refuses older versions). Check with `node -v`. If you see a Node.js security patch level warning, upgrade to Node.js 24.24.0 or newer.
-- **A model:** your Claude Code or Codex login, or an API key from a personal account (not a work key; the post has to disclose the provider).
-- **A Telegram bot token** from @BotFather (`/newbot`, about two minutes).
+- **A model:** your Claude Code or Codex login, or an API key.
+- **A Telegram bot token** from @BotFather (`/newbot`, about two minutes). Keep it private. If it leaks, send `/revoke` to @BotFather.
 - **Optional, for voice notes:** OpenClaw transcribes voice notes on its own if your model provider has audio, or if `whisper` is installed. Otherwise add an audio entry under `tools.media.models`.
-- **For the demo video:** a second Telegram account (a friend or family member) if you want to show the family mode.
 
 ## Steps
 
@@ -20,7 +19,7 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
 
    You can also install it globally with `npm i -g openclaw@latest` instead of using `npx`.
 
-   After installation, run this for device-code sign-in with your personal ChatGPT/Codex account. Never use a work account.
+   After installation, run this to sign in with a ChatGPT/Codex account:
 
    ```powershell
    openclaw onboard --auth-choice openai
@@ -35,11 +34,12 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
    openclaw pairing approve telegram <CODE>
    ```
 
-3. Get the project folder onto the laptop (copy it, or clone it once there's a repo), then install the skill:
+3. Clone the project, then install the skill:
 
    ```bash
-   cd openclaw-where-did-i-put-it
-   npm test                       # should say: pass 20
+   git clone https://github.com/mdhaarishussain/where-did-i-put-it
+   cd where-did-i-put-it
+   npm test                       # should say: pass 21
    openclaw skills install ./skills/where-did-i-put-it
    openclaw skills info where-did-i-put-it   # should say: Ready
    ```
@@ -88,15 +88,17 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
      --announce --channel telegram --to "<your-chat-id>"
    ```
 
+   To try the job right away, get its ID from `openclaw cron list`, then run `openclaw cron run <id>`.
+
 6. Try it in Telegram:
    - "My passport is in the blue file, top shelf of the bedroom cupboard" (then send a photo with the caption "passport is here")
    - "Where's my passport?" (it should answer and send the photo back)
    - "Lent my drill to Ravi" and "Who has my drill?"
    - A voice note: "spare key is under the plant pot by the door"
 
-7. Optional, for the family part of the video: add the bot to a Telegram group. Allow the group under `channels.telegram.groups` with `requireMention: true` (its ID shows in `openclaw logs --follow`), then people ask with a mention: "@yourbot where's the spare key?". Everyone shares the same memory.
+7. Optional, for family mode: add the bot to a Telegram group. Allow the group under `channels.telegram.groups` with `requireMention: true` (its ID shows in `openclaw logs --follow`), then people ask with a mention: "@yourbot where's the spare key?". Everyone shares the same memory.
 
-8. Open the gallery for the video. Run the command for your shell, then visit http://127.0.0.1:4747.
+8. Open the gallery. Run the command for your shell, then visit http://127.0.0.1:4747.
 
    **Windows PowerShell**
 
@@ -110,8 +112,9 @@ Checked against OpenClaw 2026.12.16. In the cloud the skill installed and showed
    WDIP_HOME=~/.openclaw/workspace/where-did-i-put-it-data npm run serve
    ```
 
-## Things to tell me if they go wrong
+## If something goes wrong
 
-- If the bot answers but never runs the command, send me the reply text.
-- If a photo save fails, send me the `message` it returns (the path OpenClaw passed may differ from what the skill expects).
 - `openclaw logs --follow` shows what the agent ran.
+- If the bot answers but never runs the command, open an issue with the reply text.
+- If a photo save fails, include the `message` it returns. The path OpenClaw passed may differ from what the skill expects.
+- Take out tokens, chat IDs and real hiding places before you paste anything.

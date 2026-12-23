@@ -4,8 +4,7 @@
 
 An [OpenClaw](https://github.com/openclaw/openclaw) skill for Telegram or WhatsApp. Built for the DEV OpenClaw Challenge Round 2 (All I Want for Clawmas).
 
-![Demo: saving the passport by voice note, then asking for it three weeks later](docs/screenshots/demo.gif)
-<!-- Record with the steps in docs/demo-script.md, save as docs/screenshots/demo.gif -->
+![Demo: asking where the passport is and who has the drill. Real OpenClaw replies, made-up household.](docs/screenshots/demo.gif)
 
 ```
 You:  🎤 "Passport is in the blue file, top shelf of the bedroom cupboard"   + 📷
@@ -38,19 +37,18 @@ This turns the chat app you already use into that person.
 
 **Gallery:** `npm run serve` opens a read-only page of everything saved, with photos, rooms, filters and each item's history, on your own computer only.
 
-![Gallery page](docs/screenshots/gallery.png)
-<!-- npm run seed && npm run gallery:demo, open http://127.0.0.1:4747, screenshot as docs/screenshots/gallery.png -->
+![Gallery page showing a made-up household](docs/screenshots/gallery.png)
 
 ## Private by design
 
 Where you keep your passport, spare key or jewellery is about as sensitive as data gets. So:
 
 - **Local only.** Everything lives in one folder on your own computer (`WDIP_HOME`). No cloud, no account, no telemetry.
-- **No location leaks.** Photos are stored with EXIF and PNG text metadata removed, so a photo of the locker doesn't carry your home's GPS coordinates.
+- **No location leaks from JPEG and PNG.** Those photos are stored with EXIF and text metadata removed, so a photo of the locker doesn't carry your home's GPS coordinates. WebP, HEIC and GIF files are kept as sent.
 - **No network.** The skill makes no network calls at all.
 - **Locked-down gallery.** It listens on 127.0.0.1 only, is read-only, rejects requests addressed to any other host name (DNS rebinding), sends a strict Content Security Policy, and only serves photo files whose names match its own content-hash format.
 - **Careful with changes.** Commands that change something only act on an item whose own name matches, never on a guess from notes, and they ask when two items could match. Forgetting an item needs an explicit confirmation, and `undo` reverses the last change.
-- **Ready for a sandbox.** The data folder can live inside the OpenClaw workspace, so the skill can run under an OpenShell sandbox without changes ([notes](docs/openshell-later.md)).
+- **Ready for a sandbox.** The data folder can live inside the OpenClaw workspace, so it should also work under an OpenShell sandbox. That hasn't been tested yet.
 
 ## How it works
 
@@ -72,9 +70,9 @@ OpenClaw does what makes it feel effortless: the chat channel, voice transcripti
 Needs Node 22.13 or newer.
 
 ```bash
-npm test             # 20 tests
+npm test             # 21 tests
 npm run demo         # a scripted conversation in your terminal
-npm run seed         # a made-up household with photos
+npm run seed         # a made-up household with photos, in demo/.data
 npm run gallery:demo # open http://127.0.0.1:4747
 ```
 
@@ -85,7 +83,7 @@ openclaw skills install ./skills/where-did-i-put-it
 openclaw skills info where-did-i-put-it   # → Ready
 ```
 
-Then connect Telegram, point `WDIP_HOME` into your workspace and add the daily reminder: full steps in [docs/laptop-setup.md](docs/laptop-setup.md). Tested with OpenClaw 2026.12.16 (installs, shows Ready, passes `openclaw skills lint`).
+Then connect Telegram, point `WDIP_HOME` into your workspace and add the daily reminder: full steps in [docs/laptop-setup.md](docs/laptop-setup.md). Tested with OpenClaw 2026.12.16 (installs, shows Ready, passes `openclaw skills lint`) and 2026.12.18 (a full conversation and the reminder job, through its command line). A live Telegram chat hasn't been tried yet.
 
 ## Commands
 
@@ -117,7 +115,7 @@ skills/where-did-i-put-it/
   scripts/serve.mjs   read-only gallery
 test/                 node:test suite
 demo/                 scripted chat, demo household and illustrated photos
-docs/                 setup, demo script, OpenShell notes, post draft
+docs/                 setup guide and screenshots
 ```
 
 ## FAQ
