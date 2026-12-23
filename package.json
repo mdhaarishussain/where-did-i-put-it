@@ -15,7 +15,7 @@
     "test": "node --no-warnings --test test/*.test.mjs",
     "demo": "node --no-warnings demo/chat-demo.mjs",
     "seed": "node --no-warnings demo/seed.mjs",
-    "gallery:demo": "WDIP_HOME=demo/.data node --no-warnings skills/where-did-i-put-it/scripts/wdip.mjs serve",
+    "gallery:demo": "node --no-warnings demo/gallery.mjs",
     "serve": "node --no-warnings skills/where-did-i-put-it/scripts/wdip.mjs serve"
   },
   "keywords": [

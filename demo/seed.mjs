@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { Store } from '../skills/where-did-i-put-it/scripts/store.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const home = process.env.WDIP_HOME || path.join(here, '.data');
+// Always the demo's own folder, never WDIP_HOME: that can be someone's real data, and this folder is emptied first.
+const home = path.join(here, '.data');
 fs.rmSync(home, { recursive: true, force: true });
 const photo = (n) => path.join(here, 'photos', `${n}.jpg`);
 
